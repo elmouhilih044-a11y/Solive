@@ -1,0 +1,120 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  CONDUCTEUR
+  CHEF_CHANTIER
+}
+
+enum StatutChantier {
+  PLANIFIE
+  EN_COURS
+  SUSPENDU
+  TERMINE
+}
+
+enum TypeIncident {
+  SECURITE
+  QUALITE
+}
+
+enum GraviteIncident {
+  FAIBLE
+  MOYENNE
+  CRITIQUE
+}
+
+enum StatutNonConformite {
+  OUVERTE
+  EN_CORRECTION
+  CLOTUREE
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  nom          String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  chantiers         Chantier[]
+  rapports          RapportJournalier[]
+  incidents         NonConformite[]     @relation("AuteurIncident")
+  incidentsClotures NonConformite[]     @relation("ClotureIncident")
+}
+
+model Chantier {
+  id             String         @id @default(uuid()) @db.Uuid
+  nom            String
+  description    String
+  ville          String
+  statut         StatutChantier @default(PLANIFIE)
+  dateDebut      DateTime
+  dateFinPrevue  DateTime
+  chefChantierId String?        @db.Uuid
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  chefChantier User? @relation(fields: [chefChantierId], references: [id])
+
+  lots      LotTechnique[]
+  rapports  RapportJournalier[]
+  incidents NonConformite[]
+}
+
+model LotTechnique {
+  id          String   @id @default(uuid()) @db.Uuid
+  nom         String
+  budgetPrevu Decimal  @db.Decimal(12, 2)
+  avancement  Float    @default(0)
+  chantierId  String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  chantier Chantier @relation(fields: [chantierId], references: [id])
+}
+
+model RapportJournalier {
+  id          String   @id @default(uuid()) @db.Uuid
+  date        DateTime
+  meteo       String
+  effectif    Int
+  commentaire String
+  avancement  Float
+  chantierId  String   @db.Uuid
+  auteurId    String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  chantier Chantier @relation(fields: [chantierId], references: [id])
+  auteur   User     @relation(fields: [auteurId], references: [id])
+}
+
+model NonConformite {
+  id                 String              @id @default(uuid()) @db.Uuid
+  titre              String
+  description        String
+  type               TypeIncident
+  gravite            GraviteIncident
+  statut             StatutNonConformite @default(OUVERTE)
+  commentaireCloture String?
+  dateCloture        DateTime?
+  chantierId         String              @db.Uuid
+  auteurId           String              @db.Uuid
+  clotureParId       String?             @db.Uuid
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  chantier   Chantier @relation(fields: [chantierId], references: [id])
+  auteur     User     @relation("AuteurIncident", fields: [auteurId], references: [id])
+  cloturePar User?    @relation("ClotureIncident", fields: [clotureParId], references: [id])
+}
