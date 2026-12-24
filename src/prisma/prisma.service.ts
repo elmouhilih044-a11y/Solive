@@ -20,8 +20,8 @@ export class PrismaService
     super({ adapter });
   }
 
-  async onModuleInit(): Promise<void> {
-    await this.$connect();
-    console.log('PostgreSQL connected successfully');
-  }
+ async onModuleInit(): Promise<void> {
+  await this.$connect();
+  console.log('PostgreSQL connected successfully');
+}
 }
