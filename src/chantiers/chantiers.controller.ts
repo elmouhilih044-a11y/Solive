@@ -1,7 +1,7 @@
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { Role } from '../generated/prisma/client';
-import { UuidValidationPipe } from "../common/pipes/uuid-validation.pipe";
+import { UuidValidationPipe } from '../common/pipes/uuid-validation.pipe';
 import {
   Controller,
   Get,
@@ -38,7 +38,7 @@ export class ChantiersController {
   constructor(private readonly chantiersService: ChantiersService) {}
 
   @Post()
-    @Roles(Role.ADMIN, Role.CONDUCTEUR)
+  @Roles(Role.ADMIN, Role.CONDUCTEUR)
   create(
     @Body() dto: CreateChantierDto,
     @Req() request: AuthenticatedRequest,
@@ -63,7 +63,7 @@ export class ChantiersController {
   }
 
   @Patch(':id')
-    @Roles(Role.ADMIN, Role.CONDUCTEUR)
+  @Roles(Role.ADMIN, Role.CONDUCTEUR)
   update(
     @Param('id', UuidValidationPipe) id: string,
     @Body() dto: UpdateChantierDto,

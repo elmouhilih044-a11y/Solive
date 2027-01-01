@@ -1,12 +1,12 @@
 import {
-    Controller,
-    Post,
-    Get,
-    Body,
-    Req,
-    HttpCode,
-    HttpStatus,
-    UseGuards
+  Controller,
+  Post,
+  Get,
+  Body,
+  Req,
+  HttpCode,
+  HttpStatus,
+  UseGuards,
 } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthService } from './auth.service';
@@ -16,17 +16,17 @@ import type { JwtPayload } from '../common/interfaces';
 
 @Controller('auth')
 export class AuthController {
-    constructor(private readonly authService: AuthService) {}
+  constructor(private readonly authService: AuthService) {}
 
-    @Post('login')
-    @HttpCode(HttpStatus.OK)
-    login(@Body() dto: LoginDto) {
-        return this.authService.login(dto);
-    }
+  @Post('login')
+  @HttpCode(HttpStatus.OK)
+  login(@Body() dto: LoginDto) {
+    return this.authService.login(dto);
+  }
 
-    @Get('me')
-    @UseGuards(JwtAuthGuard)
-    getProfile(@Req() request: Request & { user: JwtPayload }) {
-        return this.authService.getProfile(request.user.sub);
-    }
+  @Get('me')
+  @UseGuards(JwtAuthGuard)
+  getProfile(@Req() request: Request & { user: JwtPayload }) {
+    return this.authService.getProfile(request.user.sub);
+  }
 }

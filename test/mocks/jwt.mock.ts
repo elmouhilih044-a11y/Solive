@@ -1,7 +1,7 @@
 export class JwtService {
-    sign = jest.fn();
-    signAsync = jest.fn();
-    verify = jest.fn();
-    verifyAsync = jest.fn();
-    decode = jest.fn();
+  sign = jest.fn();
+  signAsync = jest.fn();
+  verify = jest.fn();
+  verifyAsync = jest.fn();
+  decode = jest.fn();
 }

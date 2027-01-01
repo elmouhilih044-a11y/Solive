@@ -6,45 +6,45 @@ import type { JwtPayload } from '../common/interfaces';
 
 @Injectable()
 export class AuthService {
-    constructor(
-        private readonly usersService: UsersService,
-        private readonly jwtService: JwtService
-    ) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly jwtService: JwtService,
+  ) {}
 
-    async login(dto: LoginDto): Promise<{ accessToken: string }> {
-        const user = await this.usersService.findByEmail(dto.email);
+  async login(dto: LoginDto): Promise<{ accessToken: string }> {
+    const user = await this.usersService.findByEmail(dto.email);
 
-        if (!user) {
-            throw new UnauthorizedException('Identifiants incorrects');
-        }
-
-        const validPassword = await this.usersService.comparePassword(
-            dto.password,
-            user.passwordHash
-        );
-
-        if (!validPassword) {
-            throw new UnauthorizedException('Identifiants incorrects');
-        }
-
-        const payload: JwtPayload = {
-            sub: user.id,
-            email: user.email,
-            role: user.role
-        };
-
-        return {
-            accessToken: await this.jwtService.signAsync(payload)
-        };
+    if (!user) {
+      throw new UnauthorizedException('Identifiants incorrects');
     }
 
-    async getProfile(id: string) {
-        const user = await this.usersService.findById(id);
+    const validPassword = await this.usersService.comparePassword(
+      dto.password,
+      user.passwordHash,
+    );
 
-        if (!user) {
-            throw new UnauthorizedException('Utilisateur introuvable');
-        }
-
-        return user;
+    if (!validPassword) {
+      throw new UnauthorizedException('Identifiants incorrects');
     }
+
+    const payload: JwtPayload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    };
+
+    return {
+      accessToken: await this.jwtService.signAsync(payload),
+    };
+  }
+
+  async getProfile(id: string) {
+    const user = await this.usersService.findById(id);
+
+    if (!user) {
+      throw new UnauthorizedException('Utilisateur introuvable');
+    }
+
+    return user;
+  }
 }

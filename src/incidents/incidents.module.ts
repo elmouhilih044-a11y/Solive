@@ -5,8 +5,8 @@ import { AuthModule } from '../auth/auth.module';
 import { ChantiersModule } from '../chantiers/chantiers.module';
 
 @Module({
-    imports: [AuthModule, ChantiersModule],
-    controllers: [IncidentsController],
-    providers: [IncidentsService]
+  imports: [AuthModule, ChantiersModule],
+  controllers: [IncidentsController],
+  providers: [IncidentsService],
 })
 export class IncidentsModule {}
