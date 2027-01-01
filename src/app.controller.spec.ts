@@ -3,20 +3,36 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
 describe('AppController', () => {
-  let appController: AppController;
+    let controller: AppController;
 
-  beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
-    }).compile();
+    beforeEach(async () => {
+        const module: TestingModule = await Test.createTestingModule({
+            controllers: [AppController],
+            providers: [
+                {
+                    provide: AppService,
+                    useValue: {
+                        getHello: () => 'Solive API',
+                        getHealth: async () => ({
+                            status: 'ok',
+                            database: 'connected'
+                        })
+                    }
+                }
+            ]
+        }).compile();
 
-    appController = app.get<AppController>(AppController);
-  });
-
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+        controller = module.get(AppController);
     });
-  });
+
+    it('should return Solive API', () => {
+        expect(controller.getHello()).toBe('Solive API');
+    });
+
+    it('should return the health status', async () => {
+        expect(await controller.getHealth()).toEqual({
+            status: 'ok',
+            database: 'connected'
+        });
+    });
 });

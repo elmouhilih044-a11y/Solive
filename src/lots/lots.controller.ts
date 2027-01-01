@@ -1,3 +1,6 @@
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../auth/decorators/roles.decorator';
+import { Role } from '../generated/prisma/client';
 import { UuidValidationPipe } from "../common/pipes/uuid-validation.pipe";
 import {
   Controller,
@@ -25,11 +28,12 @@ type AuthenticatedRequest = Request & {
 };
 
 @Controller()
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class LotsController {
   constructor(private readonly lotsService: LotsService) {}
 
   @Post('chantiers/:chantierId/lots')
+    @Roles(Role.ADMIN, Role.CONDUCTEUR)
   create(
     @Param('chantierId', UuidValidationPipe)
     chantierId: string,
@@ -60,6 +64,7 @@ export class LotsController {
   }
 
   @Patch('lots/:id')
+    @Roles(Role.ADMIN, Role.CONDUCTEUR)
   update(
     @Param('id', UuidValidationPipe) id: string,
     @Body() dto: UpdateLotDto,
