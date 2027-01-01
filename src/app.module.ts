@@ -8,9 +8,21 @@ import { ChantiersModule } from './chantiers/chantiers.module';
 import { LotsModule } from './lots/lots.module';
 import { RapportsModule } from './rapports/rapports.module';
 import { IncidentsModule } from './incidents/incidents.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [PrismaModule, UsersModule, AuthModule, ChantiersModule, LotsModule, RapportsModule, IncidentsModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    PrismaModule,
+    UsersModule,
+    AuthModule,
+    ChantiersModule,
+    LotsModule,
+    RapportsModule,
+    IncidentsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

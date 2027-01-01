@@ -4,10 +4,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import 'dotenv/config';
 
 @Injectable()
-export class PrismaService
-  extends PrismaClient
-  implements OnModuleInit
-{
+export class PrismaService extends PrismaClient implements OnModuleInit {
   constructor() {
     const connectionString = process.env.DATABASE_URL;
 
@@ -20,8 +17,8 @@ export class PrismaService
     super({ adapter });
   }
 
- async onModuleInit(): Promise<void> {
-  await this.$connect();
-  console.log('PostgreSQL connected successfully');
-}
+  async onModuleInit(): Promise<void> {
+    await this.$connect();
+    console.log('PostgreSQL connected successfully');
+  }
 }

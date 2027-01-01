@@ -1,6 +1,7 @@
-export type {JWTPayload} from "./jwt-payload.interface"
-export type {Paginated} from "./paginated-response.interface"
-export type {ApiResponse} from "./api-response.interface"
+export type { JwtPayload } from './jwt-payload.interface';
+export type { PaginatedResponse } from './paginated-response.interface';
+export type { ApiResponse } from './api-response.interface';
+
 export type {
     Chantier,
     LotTechnique,

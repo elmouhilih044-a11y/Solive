@@ -1,5 +1,5 @@
-export interface ApiResponse<T>{
-sucess:boolean;
-data:T;
-timestamp:string;
+export interface ApiResponse<T> {
+    success: boolean;
+    data: T;
+    timestamp: string;
 }
