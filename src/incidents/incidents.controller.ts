@@ -30,6 +30,7 @@ export class IncidentsController {
   constructor(private readonly incidentsService: IncidentsService) {}
 
   @Post('chantiers/:chantierId/incidents')
+  @Roles(Role.CHEF_CHANTIER, Role.CONDUCTEUR)
   create(
     @Param('chantierId', UuidValidationPipe) chantierId: string,
     @Body() dto: CreateIncidentDto,
@@ -64,7 +65,7 @@ export class IncidentsController {
     return this.incidentsService.updateStatut(id, dto, request.user);
   }
 
-  @Patch('incidents/:id/cloture')
+  @Patch('incidents/:id/cloturer')
   @Roles(Role.ADMIN, Role.CONDUCTEUR)
   cloturer(
     @Param('id', UuidValidationPipe) id: string,

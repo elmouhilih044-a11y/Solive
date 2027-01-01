@@ -47,7 +47,7 @@ export class ChantiersService {
     query: QueryChantierDto,
     user: JwtPayload,
   ): Promise<PaginatedResponse<Chantier>> {
-    const { search, statut, page, limit } = query;
+    const { search, statut, ville, page, limit } = query;
 
     const where: Prisma.ChantierWhereInput = {};
 
@@ -57,6 +57,13 @@ export class ChantiersService {
 
     if (statut) {
       where.statut = statut;
+    }
+
+    if (ville) {
+      where.ville = {
+        equals: ville,
+        mode: 'insensitive',
+      };
     }
 
     if (search) {
@@ -96,13 +103,15 @@ export class ChantiersService {
     };
   }
 
-  async findOne(id: string, user: JwtPayload): Promise<Chantier> {
+  async findOne(id: string, user: JwtPayload) {
     const chantier = await this.prisma.chantier.findFirst({
-      where: {
-        id,
-        ...(user.role === Role.CHEF_CHANTIER
-          ? { chefChantierId: user.sub }
-          : {}),
+      where: { id },
+      include: {
+        lots: true,
+        rapports: {
+          orderBy: { date: 'desc' },
+          take: 5,
+        },
       },
     });
 
@@ -110,7 +119,26 @@ export class ChantiersService {
       throw new NotFoundException('Chantier introuvable');
     }
 
+    if (
+      user.role === Role.CHEF_CHANTIER &&
+      chantier.chefChantierId !== user.sub
+    ) {
+      throw new ForbiddenException('Chantier non affecté');
+    }
+
     return chantier;
+  }
+
+  async remove(id: string, user: JwtPayload): Promise<Chantier> {
+    this.checkWritePermission(user);
+    await this.findOne(id, user);
+
+    return this.prisma.$transaction(async (tx) => {
+      await tx.nonConformite.deleteMany({ where: { chantierId: id } });
+      await tx.rapportJournalier.deleteMany({ where: { chantierId: id } });
+      await tx.lotTechnique.deleteMany({ where: { chantierId: id } });
+      return tx.chantier.delete({ where: { id } });
+    });
   }
 
   async update(

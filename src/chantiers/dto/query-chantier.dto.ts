@@ -6,6 +6,10 @@ import { StatutChantier } from '../../generated/prisma/client';
 export class QueryChantierDto {
   @IsOptional()
   @IsString()
+  ville?: string;
+
+  @IsOptional()
+  @IsString()
   search?: string;
 
   @IsOptional()

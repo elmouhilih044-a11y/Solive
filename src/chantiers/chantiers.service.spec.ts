@@ -86,17 +86,13 @@ describe('ChantiersService', () => {
   });
 
   it('should restrict chef access to assigned chantiers', async () => {
-    prisma.chantier.findFirst.mockResolvedValue(null);
-
-    await expect(service.findOne('chantier-id', chef)).rejects.toThrow(
-      NotFoundException,
-    );
-
-    expect(prisma.chantier.findFirst).toHaveBeenCalledWith({
-      where: {
-        id: 'chantier-id',
-        chefChantierId: chef.sub,
-      },
+    prisma.chantier.findFirst.mockResolvedValue({
+      id: 'chantier-id',
+      chefChantierId: 'another-chef',
     });
+
+    await expect(
+      service.findOne('chantier-id', chef),
+    ).rejects.toThrow(ForbiddenException);
   });
 });

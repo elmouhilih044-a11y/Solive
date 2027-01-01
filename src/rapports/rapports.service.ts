@@ -22,7 +22,7 @@ export class RapportsService {
     dto: CreateRapportDto,
     user: JwtPayload,
   ): Promise<RapportJournalier> {
-    if (user.role !== Role.CHEF_CHANTIER) {
+    if (user.role !== Role.CHEF_CHANTIER && user.role !== Role.CONDUCTEUR) {
       throw new ForbiddenException('Action non autorisée');
     }
 

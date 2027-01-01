@@ -27,7 +27,7 @@ export class RapportsController {
   constructor(private readonly rapportsService: RapportsService) {}
 
   @Post('chantiers/:chantierId/rapports')
-  @Roles(Role.CHEF_CHANTIER)
+  @Roles(Role.CHEF_CHANTIER, Role.CONDUCTEUR)
   create(
     @Param('chantierId', UuidValidationPipe) chantierId: string,
     @Body() dto: CreateRapportDto,

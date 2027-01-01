@@ -193,7 +193,7 @@ describe('Solive API E2E', () => {
       await api
         .get(`/api/chantiers/${otherChantierId}`)
         .set('Authorization', `Bearer ${chefToken}`)
-        .expect(404);
+        .expect(403);
     });
 
     it('should prevent chef from creating chantiers', async () => {
@@ -283,7 +283,7 @@ describe('Solive API E2E', () => {
       await api
         .get(`/api/chantiers/${otherChantierId}/rapports`)
         .set('Authorization', `Bearer ${chefToken}`)
-        .expect(404);
+        .expect(403);
     });
   });
 
@@ -312,7 +312,7 @@ describe('Solive API E2E', () => {
 
     it('should prevent chef from closing incidents', async () => {
       await api
-        .patch('/api/incidents/f9b99a3b-2584-44bf-a906-04ea385b5274/cloture')
+        .patch('/api/incidents/f9b99a3b-2584-44bf-a906-04ea385b5274/cloturer')
         .set('Authorization', `Bearer ${chefToken}`)
         .send({
           commentaireCloture: 'Test',
@@ -329,5 +329,34 @@ describe('Solive API E2E', () => {
       expect((response.body as TestResponse).data).toBeDefined();
       expect((response.body as TestResponse).timestamp).toBeDefined();
     });
+  });
+
+  it('should create a chantier as conducteur and deny chef access', async () => {
+    const response = await api
+      .post('/api/chantiers')
+      .set('Authorization', `Bearer ${conducteurToken}`)
+      .send({
+        nom: 'Chantier E2E',
+        description: 'Test de creation',
+        ville: 'Marrakech',
+        statut: 'PLANIFIE',
+        dateDebut: '2027-01-01',
+        dateFinPrevue: '2027-12-31',
+      })
+      .expect(201);
+
+    const id = (response.body as TestResponse).data.id;
+
+    try {
+      await api
+        .get(`/api/chantiers/${id}`)
+        .set('Authorization', `Bearer ${chefToken}`)
+        .expect(403);
+    } finally {
+      await api
+        .delete(`/api/chantiers/${id}`)
+        .set('Authorization', `Bearer ${conducteurToken}`)
+        .expect(200);
+    }
   });
 });

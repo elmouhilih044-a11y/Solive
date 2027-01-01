@@ -7,6 +7,7 @@ import {
   Get,
   Post,
   Patch,
+  Delete,
   Body,
   Param,
   Query,
@@ -60,6 +61,15 @@ export class ChantiersController {
     @Req() request: AuthenticatedRequest,
   ): Promise<Chantier> {
     return this.chantiersService.findOne(id, request.user);
+  }
+
+  @Delete(':id')
+  @Roles(Role.ADMIN, Role.CONDUCTEUR)
+  remove(
+    @Param('id', UuidValidationPipe) id: string,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.chantiersService.remove(id, request.user);
   }
 
   @Patch(':id')
