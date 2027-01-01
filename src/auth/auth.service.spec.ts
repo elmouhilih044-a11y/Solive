@@ -44,6 +44,7 @@ describe('AuthService', () => {
 
   const user = {
     id: 'user-id',
+    nom: 'Admin',
     email: dto.email,
     passwordHash: 'hashed-password',
     role: Role.ADMIN,
@@ -60,6 +61,12 @@ describe('AuthService', () => {
 
     await expect(service.login(dto)).resolves.toEqual({
       accessToken: 'test-token',
+      user: {
+        id: user.id,
+        nom: user.nom,
+        email: user.email,
+        role: user.role,
+      },
     });
   });
 

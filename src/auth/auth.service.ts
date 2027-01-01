@@ -11,7 +11,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async login(dto: LoginDto): Promise<{ accessToken: string }> {
+  async login(dto: LoginDto) {
     const user = await this.usersService.findByEmail(dto.email);
 
     if (!user) {
@@ -35,6 +35,12 @@ export class AuthService {
 
     return {
       accessToken: await this.jwtService.signAsync(payload),
+      user: {
+        id: user.id,
+        nom: user.nom,
+        email: user.email,
+        role: user.role,
+      },
     };
   }
 

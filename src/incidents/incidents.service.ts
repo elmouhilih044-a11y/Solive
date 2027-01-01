@@ -24,10 +24,7 @@ export class IncidentsService {
     dto: CreateIncidentDto,
     user: JwtPayload,
   ): Promise<NonConformite> {
-    if (
-      user.role !== Role.CHEF_CHANTIER &&
-      user.role !== Role.CONDUCTEUR
-    ) {
+    if (user.role !== Role.CHEF_CHANTIER && user.role !== Role.CONDUCTEUR) {
       throw new ForbiddenException('Action non autorisée');
     }
 

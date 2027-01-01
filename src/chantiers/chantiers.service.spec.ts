@@ -91,8 +91,8 @@ describe('ChantiersService', () => {
       chefChantierId: 'another-chef',
     });
 
-    await expect(
-      service.findOne('chantier-id', chef),
-    ).rejects.toThrow(ForbiddenException);
+    await expect(service.findOne('chantier-id', chef)).rejects.toThrow(
+      ForbiddenException,
+    );
   });
 });

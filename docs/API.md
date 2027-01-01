@@ -79,7 +79,7 @@ A completed chantier cannot receive new reports.
 | POST   | /chantiers/:id/incidents | Authenticated     |
 | GET    | /incidents/:id           | Authenticated     |
 | PATCH  | /incidents/:id/statut    | ADMIN, CONDUCTEUR |
-| PATCH  | /incidents/:id/cloturer   | ADMIN, CONDUCTEUR |
+| PATCH  | /incidents/:id/cloturer  | ADMIN, CONDUCTEUR |
 
 Incident types:
 
@@ -125,14 +125,14 @@ CHEF_CHANTIER can access only assigned chantiers and their resources.
 
 ## Users
 
-| Method | Endpoint | Access |
-|---|---|---|
-| GET | /users?role=CHEF_CHANTIER | ADMIN |
-| POST | /users | ADMIN |
-| PATCH | /users/:id | ADMIN |
+| Method | Endpoint                  | Access |
+| ------ | ------------------------- | ------ |
+| GET    | /users?role=CHEF_CHANTIER | ADMIN  |
+| POST   | /users                    | ADMIN  |
+| PATCH  | /users/:id                | ADMIN  |
 
 ## Delete chantier
 
-| Method | Endpoint | Access |
-|---|---|---|
+| Method | Endpoint       | Access            |
+| ------ | -------------- | ----------------- |
 | DELETE | /chantiers/:id | ADMIN, CONDUCTEUR |
